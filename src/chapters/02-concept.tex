@@ -1,0 +1,24 @@
+\chapter{Konzeption und Implementierung}
+\label{ch:konzept}
+
+In diesem Kapitel wird die Ordnerstruktur sowie die Funktionsweise der automatisierten Build-Kette erläutert.
+
+\section{Ordnerstruktur}
+Der Inhalt der Arbeit befindet sich ausschließlich im Verzeichnis \texttt{src/}. Die Layouts werden über Steuerungsskripte dynamisch eingebunden.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Vergleich der unterstützten Design-Varianten.}
+  \label{tab:design-vergleich}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Eigenschaft} & \textbf{Neues CD (2023+)} & \textbf{Klassisches CD} \\
+    \midrule
+    Hauptklasse & \texttt{tudcdreprt} & \texttt{tudscrreprt} \\
+    Schriftart & Noto Sans / Serif & Univers / DIN / Open Sans \\
+    Empfohlener Compiler & LuaLaTeX & LuaLaTeX / pdfLaTeX \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Wie in Tabelle~\ref{tab:design-vergleich} gezeigt, nutzen beide Designs unterschiedliche Klassennamen, können jedoch beide über die LuaLaTeX-Engine verarbeitet werden.

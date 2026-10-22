@@ -1,0 +1,53 @@
+% ==============================================================================
+% HAUPTDOKUMENT (src/main.tex)
+% Das Layout wird vom Makefile über active_layout.tex gesteuert.
+% ==============================================================================
+\input{active_layout.tex}
+
+% ------------------------------------------------------------------------------
+% PACKAGES
+% ------------------------------------------------------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+% ------------------------------------------------------------------------------
+% BEFEHLS-KOMPATIBILITÄT (Für reibungslosen Wechsel zwischen CD 2023+ und tudscr)
+% ------------------------------------------------------------------------------
+\providecommand{\faculty}[1]{}
+\providecommand{\institute}[1]{}
+\providecommand{\chair}[1]{}
+\providecommand{\supervisor}[1]{}
+\providecommand{\subtitle}[1]{}
+
+% ------------------------------------------------------------------------------
+% METADATEN DER ARBEIT
+% ------------------------------------------------------------------------------
+\title{Entwicklung einer modularen Build-Pipeline}
+\subtitle{Konzeption und Implementierung am Beispiel des Corporate Designs der TU Dresden}
+\author{Max Mustermann}
+\date{\today}
+
+\faculty{Fakultät Informatik}
+\institute{Institut für Software- und Multimediatechnik}
+\chair{Professur für Softwaretechnologie}
+\supervisor{Prof. Dr. Max Mustermann, Dr. Erika Musterfrau}
+
+% ------------------------------------------------------------------------------
+% INHALT
+% ------------------------------------------------------------------------------
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Diese Arbeit beschreibt die Trennung von Inhalten und Layouts in wissenschaftlichen Arbeiten unter Verwendung moderner TeX-Build-Tools.
+\end{abstract}
+
+\tableofcontents
+
+% Kapitel einbinden (Kapiteldateien liegen in src/chapters/)
+\input{chapters/01-introduction}
+\input{chapters/02-concept}
+
+\end{document}
