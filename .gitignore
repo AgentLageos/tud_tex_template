@@ -6,6 +6,8 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.swp
+*.swo
 
 # Submodule Build-Ordner ignorieren
 vendor/tudcd-scr/build/
