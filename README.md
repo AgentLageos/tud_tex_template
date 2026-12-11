@@ -4,6 +4,8 @@ This repository provides pre-configured LaTeX templates for academic works at TU
 
 Both templates are optimized to be compiled using **LuaLaTeX**.
 
+This repository is meant as a starting point for people who prefer working with LaTeX locally, building their documents with a **Makefile** and tracking their writing with **version control (Git)**, rather than using an online editor like Overleaf. Use it as a template for your own repository and start writing.
+
 ---
 
 ## 1. Prerequisites & Installation
