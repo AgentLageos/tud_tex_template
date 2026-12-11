@@ -23,3 +23,13 @@ A full TeX installation is recommended to ensure all Noto fonts, `expl3`, and `l
   ```bash
   sudo apt update
   sudo apt install texlive-full build-essential
+  ```
+
+---
+
+## License
+
+The original files of this project are released under the [MIT License](LICENSE).
+Bundled third-party components keep their own licenses: the `tudcd-scr` class files
+(`vendor/tudcd-scr/`, `cls/tudcd/`) are under the LPPL 1.3c, and the TU Dresden logos
+are subject to the TU Dresden corporate design guidelines. See [LICENSE](LICENSE) for details.
