@@ -2,8 +2,21 @@
 \def\input@path{{../cls/tudcd/}}
 \makeatother
 
-\documentclass[
-  CD=true,
-  cdfont=true,
-  language=german
-]{tudcdreprt}
+% New Corporate Design (tudcd, CD 2023+).
+% The document language is set via \thesislanguage at the top of src/main.tex.
+% The logo stays German (class default) regardless of the document language.
+\providecommand{\thesislanguage}{english}
+
+\edef\tudDocumentClass{%
+  \noexpand\documentclass[
+    CD=true,
+    cdfont=true,
+    \thesislanguage
+  ]{tudcdreprt}%
+}
+\tudDocumentClass
+
+% The class sets afterskip=12cm for chapters, which leaves most of the
+% chapter's first page empty. The title box has zero height, so the skip
+% has to cover the title itself.
+\RedeclareSectionCommand[afterskip=2.5cm]{chapter}

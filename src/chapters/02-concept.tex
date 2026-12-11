@@ -1,24 +1,24 @@
-\chapter{Konzeption und Implementierung}
-\label{ch:konzept}
+\chapter{Design and Implementation}
+\label{ch:concept}
 
-In diesem Kapitel wird die Ordnerstruktur sowie die Funktionsweise der automatisierten Build-Kette erläutert.
+This chapter explains the folder structure and how the automated build chain works.
 
-\section{Ordnerstruktur}
-Der Inhalt der Arbeit befindet sich ausschließlich im Verzeichnis \texttt{src/}. Die Layouts werden über Steuerungsskripte dynamisch eingebunden.
+\section{Folder Structure}
+The content of the work is located exclusively in the \texttt{src/} directory. The layouts are included dynamically by the build scripts.
 
 \begin{table}[htbp]
   \centering
-  \caption{Vergleich der unterstützten Design-Varianten.}
-  \label{tab:design-vergleich}
+  \caption{Comparison of the supported design variants.}
+  \label{tab:design-comparison}
   \begin{tabular}{lll}
     \toprule
-    \textbf{Eigenschaft} & \textbf{Neues CD (2023+)} & \textbf{Klassisches CD} \\
+    \textbf{Property} & \textbf{New CD (2023+)} & \textbf{Classic CD} \\
     \midrule
-    Hauptklasse & \texttt{tudcdreprt} & \texttt{tudscrreprt} \\
-    Schriftart & Noto Sans / Serif & Univers / DIN / Open Sans \\
-    Empfohlener Compiler & LuaLaTeX & LuaLaTeX / pdfLaTeX \\
+    Main class & \texttt{tudcdreprt} & \texttt{tudscrreprt} \\
+    Font & Noto Sans / Serif & Univers / DIN / Open Sans \\
+    Recommended compiler & LuaLaTeX & LuaLaTeX / pdfLaTeX \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-Wie in Tabelle~\ref{tab:design-vergleich} gezeigt, nutzen beide Designs unterschiedliche Klassennamen, können jedoch beide über die LuaLaTeX-Engine verarbeitet werden.
+As shown in Table~\ref{tab:design-comparison}, the two designs use different class names, but both can be processed with the LuaLaTeX engine.

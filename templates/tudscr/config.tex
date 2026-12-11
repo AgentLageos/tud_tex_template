@@ -1,5 +1,11 @@
-\documentclass[
-  cd=true,
-  cdfont=nodvips,
-  ngerman
-]{tudscrreprt}
+% Classic Corporate Design (tudscr).
+% The document language is set via \thesislanguage at the top of src/main.tex.
+\providecommand{\thesislanguage}{english}
+\edef\tudDocumentClass{%
+  \noexpand\documentclass[
+    cd=true,
+    cdfont=nodvips,
+    \thesislanguage
+  ]{tudscrreprt}%
+}
+\tudDocumentClass

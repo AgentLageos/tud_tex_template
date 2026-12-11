@@ -1,18 +1,60 @@
 % ==============================================================================
-% HAUPTDOKUMENT (src/main.tex)
-% Das Layout wird vom Makefile über active_layout.tex gesteuert.
+% MAIN DOCUMENT (src/main.tex)
+% The layout is selected by the Makefile via active_layout.tex.
 % ==============================================================================
+
+% Document language: english or ngerman
+\newcommand{\thesislanguage}{english}
+
 \input{active_layout.tex}
 
 % ------------------------------------------------------------------------------
 % PACKAGES
 % ------------------------------------------------------------------------------
+\usepackage{babel}  % takes the language from the class options
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
 \usepackage{hyperref}
 
+\graphicspath{{figures/}{../cls/tudcd/}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black!30},
+  xleftmargin=1em,
+  xrightmargin=1em,
+  aboveskip=1em,
+  belowskip=1em,
+  showstringspaces=false,
+  captionpos=b,
+}
+
+% Common styles for block diagrams
+\tikzset{
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=2.4em,
+              inner sep=4pt, font=\small},
+  data/.style={draw, dashed, rounded corners=2pt, align=center,
+               minimum height=2em, inner sep=3pt, font=\small},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+}
+
+% \ifgerman ... \else ... \fi for language-dependent text
+\newif\ifgerman
+\iflanguage{ngerman}{\germantrue}{\germanfalse}
+
 % ------------------------------------------------------------------------------
-% BEFEHLS-KOMPATIBILITÄT (Für reibungslosen Wechsel zwischen CD 2023+ und tudscr)
+% COMMAND COMPATIBILITY (for switching between CD 2023+ and tudscr)
 % ------------------------------------------------------------------------------
 \providecommand{\faculty}[1]{}
 \providecommand{\institute}[1]{}
@@ -21,41 +63,44 @@
 \providecommand{\subtitle}[1]{}
 
 % ------------------------------------------------------------------------------
-% METADATEN DER ARBEIT
+% METADATA
 % ------------------------------------------------------------------------------
-\title{Entwicklung einer modularen Build-Pipeline}
-\subtitle{Konzeption und Implementierung am Beispiel des Corporate Designs der TU Dresden}
+\title{Development of a Modular Build Pipeline}
+\subtitle{Design and Implementation Using the Corporate Design of TU Dresden}
 \author{Max Mustermann}
 \date{\today}
 
-\faculty{Fakultät Informatik}
-\institute{Institut für Software- und Multimediatechnik}
-\chair{Professur für Softwaretechnologie}
+\faculty{Faculty of Computer Science}
+\institute{Institute of Software and Multimedia Technology}
+\chair{Chair of Software Technology}
 \supervisor{Prof. Dr. Max Mustermann, Dr. Erika Musterfrau}
 
 % ------------------------------------------------------------------------------
-% INHALT
+% CONTENT
 % ------------------------------------------------------------------------------
 \begin{document}
 
-
-% ONLY WORKS WITH CLASSIC TEMPLATE ---
+% Horizontal logo shift, only needed for the classic template (tudscr)
 \makeatletter
-\setlength{\tud@dim@logox}{\dimexpr 1in + \hoffset + \evensidemargin\relax}   % controls horizontal logo shift
-%\setlength{\tud@dim@logoy}{10mm}   % controls vertical logo position
+\@ifclassloaded{tudscrreprt}{%
+  \setlength{\tud@dim@logox}{\dimexpr 1in + \hoffset + \evensidemargin\relax}   % controls horizontal logo shift
+  %\setlength{\tud@dim@logoy}{10mm}   % controls vertical logo position
+}{}
 \makeatother
-%-----
 
 \maketitle
 
+\input{chapters/declaration}
+
 \begin{abstract}
-Diese Arbeit beschreibt die Trennung von Inhalten und Layouts in wissenschaftlichen Arbeiten unter Verwendung moderner TeX-Build-Tools.
+This work describes the separation of content and layout in academic documents using modern TeX build tools.
 \end{abstract}
 
 \tableofcontents
 
-% Kapitel einbinden (Kapiteldateien liegen in src/chapters/)
+% Chapters (files are located in src/chapters/)
 \input{chapters/01-introduction}
 \input{chapters/02-concept}
+\input{chapters/references}
 
 \end{document}
